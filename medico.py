@@ -1,15 +1,27 @@
-class medico:
-    medico = {}
+import user as u
+medico = {}
     # DEFININDO UM DICIONÁRIO COMO ESTRUTURA DE DADOS PARA A CLASSE
 
-    def __init__(self, nome, crm, dataContratacao): # Construindo a classe e definindo argumentos posicionais obrigatórios
-        self.nome = nome # Defenindo atributo nome
-        self.crm = crm # Defenindo atributo crm
-        self.dataContratacao = dataContratacao # Defenind atributo data de contrtação
+class medico(u.User):
+    def __init__(self): # Construindo a classe e definindo argumentos posicionais obrigatórios
+        super().__init__()
+        self.__crm = None # Defenindo atributo crm
+        self.data = None # Defenind atributo data de contrtação
     
+    #GETTER
+    @property
+    def crm(self):
+        return self.__crm
+    
+    #SETTER
+    @crm.setter
+    def crm(self, novo_crm):
+        self.__crm =  novo_crm
+
+
     # Criando um método para cadastar o médico
     def CadastrarMedico(self):
-       self.medico[self.nome] = {"crm":self.crm,"Data_Contratação":self.dataContratacao}
+       self.medico[self.__nome] = {"crm":self.crm,"Data_Contratação":self.dataContratacao}
     # Esse método busca exibir através de um dicionario formado pelo 
     # nome do médico contendo chaves e valores correspondentes a 
     # os atributos da classe, sendo eles o crm e data de contratação
